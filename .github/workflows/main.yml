@@ -1,0 +1,36 @@
+
+name: Build Zorian Mobile Zone APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'zorian_android_project/**'
+      - '.github/workflows/main.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Build APK
+        run: |
+          chmod +x zorian_android_project/gradlew
+          cd zorian_android_project
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zorian-Mobile-Zone-APK
+          path: zorian_android_project/app/build/outputs/apk/debug/*.apk
+          
